@@ -2,6 +2,9 @@ name: Clear cache
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+    - tmp-ci-run
 
 permissions:
   actions: write
