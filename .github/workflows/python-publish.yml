@@ -4,6 +4,7 @@ on:
   push:
     branches:
     - main
+    - tmp-ci-run
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -27,12 +28,12 @@ jobs:
         python -m pip install --upgrade pip
         pip install setuptools wheel twine build
     - name: Release
-      if: ${{ steps.regex-match.outputs.match != '' }}
+      if: false # fork probe: never create a release, never upload
       uses: softprops/action-gh-release@v1
       with:
         tag_name: v${{ steps.regex-match.outputs.group1 }}
     - name: Build and publish
-      if: ${{ steps.regex-match.outputs.match != '' }}
+      if: false # fork probe: never create a release, never upload
       env:
         TWINE_USERNAME: __token__
         TWINE_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
